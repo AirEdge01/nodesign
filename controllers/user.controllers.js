@@ -11,7 +11,7 @@ const postSignup = (req, res) => {
     const { firstName, lastName, email, password } = req.body;
 
     User.findOne({ email })
-        .then((existingUser) => {
+            .then((existingUser) => {
             if (existingUser) {
                 res.status(400).send('Email already exists');
                 return Promise.reject('user already exists');
@@ -83,12 +83,12 @@ const postSignup = (req, res) => {
         });
 }
 
-const getSignin = (req, res) => {
+const getSigningin = (req, res) => {
     res.render('signin', { title: 'Sign In' });
 }
 
-const postSignin= async (req, res) => {
- const { email, password } = req.body;
+const postSigningin= async (req, res) => {
+    const { email, password } = req.body;
 
     try {
         const user = await User.findOne({ email });
@@ -101,11 +101,11 @@ const postSignin= async (req, res) => {
             return res.status(400).send('Invalid email or password');
         }
 
-        res.status(201).json('successful')
+        res.status(201).json({success: true, message:'successful'})
     } catch (err) {
         console.error('Login error:', err);
         res.status(500).send('Internal server error');  
     }
 }
 
-module.exports={postSignup,getSignup,postSignin ,getSignin}
+module.exports={postSignup,getSignup,postSigningin ,getSigningin}

@@ -1,12 +1,12 @@
 const express = require('express');
 const app = express();
 const port = process.env.PORT || 3600;
-const ejs = require('ejs');
-app.set('view engine', 'ejs');
+// const ejs = require('ejs');
+// app.set('view engine', 'ejs');
 const dotenv = require('dotenv');
 dotenv.config();
 const mongoose = require('mongoose');
-const MongoDB_URI = 'mongodb+srv://AirEdge:Tunmiseoye01@cluster0.qhkrkny.mongodb.net/Signup?appName=Cluster0'
+const MongoDB_URI = process.env.MongoDB_URI
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
