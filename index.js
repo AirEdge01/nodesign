@@ -159,7 +159,7 @@ mongoose.connect(MongoDB_URI)
 const userRoutes = require('./routes/users.routes')
 const cors = require('cors')
 app.use(cors ({
-    origin : 'http://localhost:5173',
+    origin : 'https://react-f-eight.vercel.app/',
     methods:['GET','POST','PUT','DELETE','PATCH'],
     credentials:true
 }))

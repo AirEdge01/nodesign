@@ -2,6 +2,8 @@ const bcrypt = require('bcrypt');
 const nodemailer = require('nodemailer');
 const saltRounds = 10;
 const User = require('../models/use.models');
+const { json } = require('express');
+const  jsonWebToken =require ('jsonwebtoken')
 
 const getSignup = (req, res) => {
     res.render('signup', { title: 'Sign Up' });
@@ -85,6 +87,7 @@ const postSignup = (req, res) => {
 
 const getSigningin = (req, res) => {
     res.render('signin', { title: 'Sign In' });
+   
 }
 
 const postSigningin= async (req, res) => {
@@ -101,6 +104,10 @@ const postSigningin= async (req, res) => {
             return res.status(400).send('Invalid email or password');
         }
 
+        const token = jsonWebToken.sign({id:user.id, email:user.email}, process.env.jsonSecretKey, {expiresIn: '1h'})
+        // console.log(token);
+        res.status(200 || 200).json({success:true, message: 'user logged in', token})
+        
         res.status(201).json({success: true, message:'successful'})
     } catch (err) {
         console.error('Login error:', err);
